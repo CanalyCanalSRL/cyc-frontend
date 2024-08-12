@@ -1,5 +1,5 @@
 import emailjs from "emailjs-com";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Alert from "../../components/Alert";
 import Button from "../../components/Button";
 import Map from "../../components/Map";
@@ -12,7 +12,7 @@ export default function FormContact() {
   const [subject, setSubject] = useState<string>("");
   const [message, setMessage] = useState<string>("");
 
-  const [submitted, setSubmitted] = useState(true);
+  const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState(false);
 
   const onNameChange = async (term: string) => setName(term);

@@ -1,5 +1,5 @@
 import { BsAlarm } from "react-icons/bs";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp, FaInstagram } from "react-icons/fa";
 import { FiMapPin } from "react-icons/fi";
 import Typography from "../../components/Typography";
 
@@ -49,6 +49,22 @@ const ContactUs = () => {
           </Typography>
           <Typography variant="base" className="flex ml-3 text-start">
             +54 2235066941
+          </Typography>
+        </div>
+      </div>
+
+      <div className="flex items-center p-3 text-center">
+        <a href="https://www.instagram.com/cyc.salvamentoybuceo/" target="blank">
+          <div className="p-3 bg-white rounded-full text-orange hover:text-white insta-icon">
+            <FaInstagram size={35} />
+          </div>
+        </a>
+        <div>
+          <Typography variant="lg" className="flex ml-3 font-bold text-start">
+            Instagram
+          </Typography>
+          <Typography variant="base" className="flex ml-3 text-start">
+            cyc.salvamentoybuceo
           </Typography>
         </div>
       </div>

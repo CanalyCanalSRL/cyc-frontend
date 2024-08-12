@@ -26,7 +26,7 @@ export default function Home() {
       <div className="w-full bg-gradient-to-l from-blue border-dark-600 py-6" id="nuestros-trabajos">
         <NuestrosTrabajos />
       </div>
-      <div className="w-full bg-gradient-to-l from-blue border-dark-600 py-6 pb-28" id="contacto">
+      <div className="w-full bg-gradient-to-l from-blue border-dark-600 py-6 pb-20" id="contacto">
         <Contacto />
       </div>
     </>
