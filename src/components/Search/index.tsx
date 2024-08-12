@@ -28,7 +28,7 @@ export default function Search({
       <input
         className={classNames(
           inputProps.className ||
-            "text-baseline py-3 pl-4 pr-14 rounded w-full bg-transparent focus:outline-none"
+          "text-baseline py-3 pl-4 pr-14 rounded w-full bg-transparent focus:outline-none"
         )}
         onChange={(e) => search(e.target.value)}
         value={term}

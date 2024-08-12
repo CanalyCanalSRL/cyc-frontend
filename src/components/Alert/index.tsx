@@ -82,10 +82,10 @@ export default function Alert({
   showIcon = false,
   dismissable = true,
 }: AlertProps & React.HTMLAttributes<HTMLDivElement>): JSX.Element | null {
-  // TODO: Persist this...
+
   const [show, setShow] = useState(true);
   const { color, icon } = TYPE[type];
-  console.log(color);
+
   return message && show ? (
     <div
       className={classNames(

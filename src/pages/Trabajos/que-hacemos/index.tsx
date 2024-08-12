@@ -13,9 +13,7 @@ const TrabajosQueHacemos = () => {
           <TrabajosQueHacemosComponent isDesktop={isDesktop} />
         </HomeContainer>
       ) : (
-        <>
-          <TrabajosQueHacemosComponent isDesktop={isDesktop} />
-        </>
+        <TrabajosQueHacemosComponent isDesktop={isDesktop} />
       )}
     </div>
   );
@@ -26,7 +24,7 @@ const TrabajosQueHacemosComponent = ({ isDesktop }: { isDesktop: boolean }) => {
     <>
       <Typography
         variant="h1"
-        className="text-blue flex justify-center mb-10 font-bold"
+        className="text-white flex justify-center mb-10 font-bold"
       >
         ¿ QUE TRABAJOS HACEMOS ?
       </Typography>

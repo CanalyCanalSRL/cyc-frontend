@@ -1,22 +1,18 @@
 import emailjs from "emailjs-com";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Alert from "../../components/Alert";
 import Button from "../../components/Button";
 import Map from "../../components/Map";
 import Search from "../../components/Search";
 import ContactUs from "./ContactUs";
 
-export interface PageProps {
-  onClick?: () => void;
-}
-
-export default function FormContact({ onClick }: PageProps) {
+export default function FormContact() {
   const [name, setName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [subject, setSubject] = useState<string>("");
   const [message, setMessage] = useState<string>("");
 
-  const [submitted, setSubmmited] = useState(false);
+  const [submitted, setSubmitted] = useState(true);
   const [error, setError] = useState(false);
 
   const onNameChange = async (term: string) => setName(term);
@@ -25,11 +21,15 @@ export default function FormContact({ onClick }: PageProps) {
   const onMessageChange = async (term: string) => setMessage(term);
 
   const onSubmit = () => {
-    setSubmmited(false);
+
+    const serviceID = "service_ekpnlb7";
+    const publicKeyEmailJs = "_2NlniyS6zZoNK_s6";
+
+    setSubmitted(false);
     setError(false);
     emailjs
       .send(
-        "service_piu8g2l",
+        serviceID,
         "template_tri1mlm",
         {
           name: name,
@@ -37,10 +37,10 @@ export default function FormContact({ onClick }: PageProps) {
           subject: subject,
           email: email,
         },
-        "_2NlniyS6zZoNK_s6"
+        publicKeyEmailJs
       )
       .then(() => {
-        setSubmmited(true);
+        setSubmitted(true);
         setName("");
         setEmail("");
         setSubject("");
@@ -48,6 +48,10 @@ export default function FormContact({ onClick }: PageProps) {
       })
       .catch(() => setError(true));
   };
+
+  setTimeout(() => {
+    if (submitted) setSubmitted(false)
+  }, 3000)
 
   return (
     <>
@@ -103,7 +107,7 @@ export default function FormContact({ onClick }: PageProps) {
           {error && (
             <Alert
               type="error"
-              className="mt-3"
+              className="mt-3 text-high-emphesis"
               showIcon={true}
               dismissable={false}
               message={`Ocurrio un error, por favor verifique los campos e intente nuevamente`}

@@ -7,7 +7,7 @@ const MainTitle = () => {
   return (
     <div
       style={{
-        height: "75vh",
+        height: "85vh",
         width: "100%",
         backgroundImage: `url("./images/background/ocean.webp")`,
       }}
