@@ -1,53 +1,47 @@
 [
   {
-    "work": "Asistencia de buceo en general"
+    "work": "Asistencia de buceo en general",
+    "description": "Operaciones subacuáticas de baja y media complejidad con equipo propio."
   },
   {
-    "work": "Asistencia a embarcaciones fuera de costa"
+    "work": "Asistencia a embarcaciones fuera de costa",
+    "description": "Soporte a unidades que requieren intervención en zona de fondeo o mar abierto."
   },
   {
-    "work": "Inspecciones completas"
+    "work": "Inspecciones completas",
+    "description": "Relevamiento del casco, hélices, timón y estructuras sumergidas con registro."
   },
   {
-    "work": "Colocacion de anodos de sacrificio"
+    "work": "Colocación de ánodos de sacrificio",
+    "description": "Instalación y recambio para protección catódica en embarcaciones y muelles."
   },
   {
-    "work": "Filmaciones subacuas"
+    "work": "Filmaciones subacuáticas",
+    "description": "Registro en video para pericias, informes técnicos o documentación de obra.",
+    "image": "/images/trabajo-submarino.webp"
   },
   {
-    "work": "Fotografia subacuas"
+    "work": "Corte y soldadura bajo agua",
+    "description": "Intervenciones específicas en estructuras metálicas sumergidas."
   },
   {
-    "work": "Monitoreos"
+    "work": "Sellado de vías de agua",
+    "description": "Colocación de parches, tapones o soluciones temporales en casco."
   },
   {
-    "work": "Soldaduras y cortes oxi-electricos subacuos"
+    "work": "Limpieza de casco y hélice",
+    "description": "Retiro de incrustaciones para mejorar desempeño y consumo."
   },
   {
-    "work": "Control de espesores de chapa, con equipo de ultrasonido"
+    "work": "Asistencia en remolques",
+    "description": "Apoyo al movimiento y aseguramiento de embarcaciones."
   },
   {
-    "work": "Verificacion de huelgos con sondas manuales"
+    "work": "Emisión de certificados de navegabilidad",
+    "description": "Documentación posterior a la inspección según la normativa vigente."
   },
   {
-    "work": "Peritajes"
-  },
-  {
-    "work": "Reflotamientos"
-  },
-  {
-    "work": "Asistencia y Salvamento"
-  },
-  {
-    "work": "Asistencia en Remolques"
-  },
-  {
-    "work": "Manejo de Explosivos"
-  },
-  {
-    "work": "Emision de certificados de Navegabilidad"
-  },
-  {
-    "work": "Trabajos de obra en general"
+    "work": "Trabajos de obra en general",
+    "description": "Soporte a obras portuarias y de mantenimiento en muelles y dársenas."
   }
 ]
