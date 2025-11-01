@@ -7,22 +7,21 @@ import Card from "@/components/Card";
 
 const ABOUT_CARDS = [
   {
-    src: "/images/COMIENZOS-DE-JORGE-.webp",
-    title: "Fundación",
-    description:
+    src: "/images/us/COMIENZOS-DE-JORGE-.webp",
+    title:
       "La empresa Salvamento y Buceo Canal y Canal SRL inició sus actividades el día 02 de mayo de 2003.",
   },
   {
-    src: "/images/george.webp",
-    title: "Hector Jorge Canal",
-    description: "Socio gerente de la empresa mencionada. Perito Naval 45-B",
+    src: "/images/us/george.webp",
+    title:
+      "Hector Jorge Canal, socio gerente de la empresa mencionada. Perito Naval 45-B",
   },
   {
-    src: "/images/camioneta.jpeg",
+    src: "/images/us/camioneta.jpeg",
     title: "Larga trayectoria en el puerto de Mar del Plata.",
   },
   {
-    src: "/images/george-sea.jpeg",
+    src: "/images/us/george-sea.jpeg",
     title: "En 1978 fundó la empresa Toledo y Canal SRL",
   },
 ];
@@ -77,11 +76,6 @@ export default function AboutUs() {
                       <h3 className="text-base font-semibold leading-tight">
                         {card.title}
                       </h3>
-                      {card.description ? (
-                        <p className="text-sm text-white/75 leading-relaxed">
-                          {card.description}
-                        </p>
-                      ) : null}
                     </div>
                   </div>
 
@@ -135,7 +129,6 @@ export default function AboutUs() {
               variant="showcase"
               src={card.src}
               title={card.title}
-              description={card.description}
             />
           ))}
         </div>
