@@ -1,93 +1,70 @@
-@tailwind base;
+@import "tailwindcss";
 
-/* @import '@fontsource/inter'; */
-@import "@fontsource/alegreya-sans-sc";
-@import 'react-virtualized/styles.css';
-@import 'rc-slider/assets/index.css';
+/* Tema base: colores y tipografías principales */
+@theme {
+  --color-bg: #041e2b;
+  --color-bg-soft: #043447;
+  --color-surface: #0c2f3e;
+  --color-brand: #15b2e0;
+  --color-text: #ffffff;
 
-@import './variables.css';
-
-@tailwind components;
-@tailwind utilities;
-
-*,
-*:before,
-*:after {
-  box-sizing: inherit;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-display: "system-ui", "Segoe UI", sans-serif;
 }
 
-html {
-  height: 100%;
-  box-sizing: border-box;
-  touch-action: manipulation;
-  font-feature-settings: 'case' 1, 'rlig' 1, 'calt' 0;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-html,
-body {
-  font-family: "Alegreya Sans SC", sans-serif;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: var(--primary);
-  color: var(--text-primary);
+/* Estilos globales */
+:root {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
 }
 
 body {
-  position: relative;
-  margin: 0;
-  min-height: 100%;
-  overflow-y: scroll;
-  overflow-x: hidden;
+  @apply min-h-screen bg-[var(--color-bg)] text-[var(--color-text)];
 }
 
+main {
+  @apply flex flex-col min-h-screen;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-bold tracking-wide;
+  font-family: var(--font-display);
+}
+
+.section {
+  @apply w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+
+/* Agua / fondo */
+.water-scene {
+  @apply relative overflow-hidden bg-[var(--color-bg)] text-white;
+}
+
+.water-wave-1 {
+  @apply absolute left-0 right-0 h-24 opacity-50;
+}
+
+.water-bubbles {
+  @apply absolute inset-0 pointer-events-none;
+}
+
+/* Links */
 a {
-  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  @apply transition-colors duration-200;
 }
-
-nav {
-  border: none
-}
-
-button:focus {
-  outline: none;
-}
-
-input:focus {
-  box-shadow: none;
-  outline: none;
-}
-
-.striped-background {
-  background: repeating-linear-gradient(45deg, #161522, #161522 10px, #0d0415 10px, #0d0415 20px);
-}
-
-.personal-animation {
-  transform: scale(0.94);
-  animation: scale 1s forwards cubic-bezier(0.5, 1, 0.89, 1);
-}
-
-@keyframes scale {
-  100% {
-    transform: scale(1);
-  }
-}
-
-
-.card {
-  box-shadow: 0 4px 8px 0 rgba(255, 251, 251, 0.2);
-  transition: 0.3s;
-}
-
-.card:hover {
-  box-shadow: 0 8px 25px 0 rgba(255, 255, 255, 0.2);
-}
-
-.insta-icon:hover {
-  background: #833ab4;
-  background: linear-gradient(to right,
-      #833ab4, #fd1d1d, #fcb045);
+a:hover {
+  @apply text-[var(--color-brand)];
 }

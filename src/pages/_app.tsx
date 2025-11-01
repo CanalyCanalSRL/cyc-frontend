@@ -1,9 +1,6 @@
 import { NextComponentType, NextPageContext } from "next";
 import type { AppProps } from "next/app";
 import { Fragment, FunctionComponent } from "react";
-import { Provider as ReduxProvider } from "react-redux";
-import DefaultLayout from "../layouts/Default";
-import store from "../state";
 import "../styles/index.css";
 
 function MyApp({
@@ -19,23 +16,20 @@ function MyApp({
   // Allows for conditionally setting a provider to be hoisted per page
   const Provider = Component.Provider || Fragment;
 
-  // Allows for conditionally setting a layout to be hoisted per page
-  const Layout = Component.Layout || DefaultLayout;
-
   // Allows for conditionally setting a guard to be hoisted per page
   const Guard = Component.Guard || Fragment;
 
   return (
     <Fragment>
-      <ReduxProvider store={store}>
-        <Provider>
-          <Layout>
+      <Provider>
+        <div className="min-h-screen bg-[var(--color-bg)] text-white">
+          <main className="min-h-screen">
             <Guard>
               <Component {...pageProps} />
             </Guard>
-          </Layout>
-        </Provider>
-      </ReduxProvider>
+          </main>
+        </div>
+      </Provider>
     </Fragment>
   );
 }
