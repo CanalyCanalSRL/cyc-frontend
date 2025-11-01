@@ -42,7 +42,7 @@ const infoBlocks = [
 
 export default function Contact() {
   return (
-    <section id="contacto" className="bg-bg mt-8 mb-24">
+    <section id="contact" className="bg-bg mt-16 mb-24">
       <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
         <div className="text-center mb-10 md:mb-12">
           <p className="uppercase tracking-[0.35em] text-brand text-sm mb-2">
