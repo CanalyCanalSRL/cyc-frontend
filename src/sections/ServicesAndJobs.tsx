@@ -92,7 +92,7 @@ export default function ServicesAndJobs() {
   const current = DATA[category];
 
   return (
-    <section id="servicios" className=" bg-bg mt-8">
+    <section id="services-and-jobs" className=" bg-bg mt-16">
       <div className="mx-auto max-w-6xl px-4 md:px-0">
         <header className="mb-10 text-center flex flex-col gap-2">
           <p className="text-sm uppercase tracking-[0.3em] text-brand">
