@@ -2,136 +2,98 @@ import {
   FiMapPin,
   FiClock,
   FiPhone,
-  FiInstagram,
   FiMessageCircle,
+  FiInstagram,
 } from "react-icons/fi";
 
 const MAP_EMBED =
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3157.699488024735!2d-57.53113542428498!3d-38.04999167191651!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9584df2315e7831d%3A0x5768754565da6d49!2sAv.%20de%20los%20Pescadores%20772%2C%20B7600%20Mar%20del%20Plata%2C%20Provincia%20de%20Buenos%20Aires!5e0!3m2!1ses-419!2sar!4v1730300000000!5m2!1ses-419!2sar";
+  "https://www.google.com/maps?q=Av.%20de%20los%20Pescadores%20772%2C%20Mar%20del%20Plata&output=embed";
 
-const PHONE = "+542235066941"; // para tel:
-const WHATSAPP = "https://wa.me/542235066941"; // para wpp:
-const INSTAGRAM = "https://www.instagram.com/cyc.salvamentoybuceo/";
+const infoBlocks = [
+  {
+    icon: <FiMapPin className="text-brand" size={26} />,
+    label: "Dirección",
+    value: "Av. de los Pescadores 772, Mar del Plata",
+  },
+  {
+    icon: <FiClock className="text-brand" size={26} />,
+    label: "Horario de atención",
+    value: "8:00 – 18:00",
+  },
+  {
+    icon: <FiPhone className="text-brand" size={26} />,
+    label: "Llamar",
+    value: "+54 223 506 6941",
+    href: "tel:+542235066941",
+  },
+  {
+    icon: <FiMessageCircle className="text-brand" size={26} />,
+    label: "WhatsApp",
+    value: "Chatear ahora",
+    href: "https://wa.me/542235066941",
+  },
+  {
+    icon: <FiInstagram className="text-brand" size={26} />,
+    label: "Instagram",
+    value: "@cyc.salvamentoybuceo",
+    href: "https://www.instagram.com/cyc.salvamentoybuceo",
+  },
+];
 
 export default function Contact() {
   return (
-    <section id="contacto" className="bg-[var(--color-bg-soft)]/40 py-16">
-      <div className="section max-w-6xl mx-auto">
-        {/* header */}
-        <header className="mb-10 text-center flex flex-col gap-2">
-          <p className="text-sm uppercase tracking-[0.3em] text-[var(--color-brand)]">
+    <section id="contacto" className="bg-bg mt-8 mb-24">
+      <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+        <div className="text-center mb-10 md:mb-12">
+          <p className="uppercase tracking-[0.35em] text-brand text-sm mb-2">
             Contacto
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold">Ponete en contacto</h2>
-          <p className="text-white/70 max-w-2xl mx-auto text-sm md:text-base">
+          <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">
+            Ponete en contacto
+          </h2>
+          <p className="text-white/70 max-w-2xl mx-auto">
             Estamos en la zona portuaria de Mar del Plata. Llamanos, escribinos
             por WhatsApp o encontranos en Instagram.
           </p>
-        </header>
+        </div>
 
-        {/* layout */}
-        <div className="grid gap-6 md:grid-cols-[0.9fr,1.1fr] items-stretch">
-          {/* panel izquierdo */}
-          <div className="flex flex-col gap-4">
-            {/* dirección (no clickeable) */}
-            <div className="flex items-center gap-4 rounded-2xl bg-[var(--color-bg-soft)]/60 border border-white/5 px-4 py-4">
-              <div className="w-10 h-10 rounded-full bg-[var(--color-brand)]/15 flex items-center justify-center text-[var(--color-brand)]">
-                <FiMapPin className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-[0.25em] text-white/50">
-                  Dirección
-                </p>
-                <p className="text-sm md:text-base font-medium text-white">
-                  Av. de los Pescadores 772, Mar del Plata
-                </p>
-              </div>
-            </div>
-
-            {/* horario (no clickeable) */}
-            <div className="flex items-center gap-4 rounded-2xl bg-[var(--color-bg-soft)]/60 border border-white/5 px-4 py-4">
-              <div className="w-10 h-10 rounded-full bg-[var(--color-brand)]/15 flex items-center justify-center text-[var(--color-brand)]">
-                <FiClock className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-[0.25em] text-white/50">
-                  Horario de atención
-                </p>
-                <p className="text-sm md:text-base font-medium text-white">
-                  8:00 – 18:00
-                </p>
-              </div>
-            </div>
-
-            {/* teléfono (clic: llamar) */}
-            <a
-              href={`tel:${PHONE}`}
-              className="flex items-center gap-4 rounded-2xl bg-[var(--color-bg-soft)]/60 border border-white/5 px-4 py-4 transition hover:border-[var(--color-brand)]/50"
-            >
-              <div className="w-10 h-10 rounded-full bg-[var(--color-brand)]/15 flex items-center justify-center text-[var(--color-brand)]">
-                <FiPhone className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-[0.25em] text-white/50">
-                  Llamar
-                </p>
-                <p className="text-sm md:text-base font-medium text-white">
-                  +54 223 506 6941
-                </p>
-              </div>
-            </a>
-
-            {/* whatsapp (clic: abrir wpp directo) */}
-            <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-4 rounded-2xl bg-[var(--color-bg-soft)]/60 border border-white/5 px-4 py-4 transition hover:border-[var(--color-brand)]/50"
-            >
-              <div className="w-10 h-10 rounded-full bg-[var(--color-brand)]/15 flex items-center justify-center text-[var(--color-brand)]">
-                <FiMessageCircle className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-[0.25em] text-white/50">
-                  WhatsApp
-                </p>
-                <p className="text-sm md:text-base font-medium text-white">
-                  Chatear ahora
-                </p>
-              </div>
-            </a>
-
-            {/* instagram (clic: abre nueva pestaña) */}
-            <a
-              href={INSTAGRAM}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-4 rounded-2xl bg-[var(--color-bg-soft)]/60 border border-white/5 px-4 py-4 transition hover:border-[var(--color-brand)]/50"
-            >
-              <div className="w-10 h-10 rounded-full bg-[var(--color-brand)]/15 flex items-center justify-center text-[var(--color-brand)]">
-                <FiInstagram className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-[0.25em] text-white/50">
-                  Instagram
-                </p>
-                <p className="text-sm md:text-base font-medium text-white">
-                  @cyc.salvamentoybuceo
-                </p>
-              </div>
-            </a>
+        <div className="flex flex-col gap-10 md:flex-row md:items-center">
+          <div className="flex-1 space-y-4">
+            {infoBlocks.map((item, index) => {
+              const Wrapper = item.href ? "a" : "div";
+              return (
+                <Wrapper
+                  key={index}
+                  href={item.href}
+                  target={item.href ? "_blank" : undefined}
+                  rel={item.href ? "noreferrer" : undefined}
+                  className="flex items-center gap-4 rounded-3xl bg-bg-soft/65 border border-white/5 px-5 py-4 hover:bg-bg-soft/90 transition-colors"
+                >
+                  <div className="w-11 h-11 rounded-2xl bg-black/10 flex items-center justify-center shrink-0">
+                    {item.icon}
+                  </div>
+                  <div>
+                    <p className="uppercase text-[0.65rem] tracking-[0.32em] text-white/55 mb-1">
+                      {item.label}
+                    </p>
+                    <p className="text-white text-sm md:text-base">
+                      {item.value}
+                    </p>
+                  </div>
+                </Wrapper>
+              );
+            })}
           </div>
-
-          <div className="rounded-2xl overflow-hidden bg-bg-soft/40 border border-white/5 min-h-[280px]">
-            <iframe
-              title="Ubicación CYC Salvamento y Buceo"
-              src={MAP_EMBED}
-              width="100%"
-              height="100%"
-              style={{ border: 0, minHeight: "280px" }}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+          <div className="w-full md:w-[420px] lg:w-[460px] shrink-0 md:self-center">
+            <div className="rounded-2xl overflow-hidden bg-black/10 shadow-lg">
+              <iframe
+                src={MAP_EMBED}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-[260px] md:h-[360px] lg:h-[380px] border-0"
+                title="Ubicación Canal y Canal SRL"
+              />
+            </div>
           </div>
         </div>
       </div>
