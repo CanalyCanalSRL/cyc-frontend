@@ -32,7 +32,7 @@ const JOBS = [
     location: "Ushuaia, Tierra del Fuego",
   },
   {
-    src: "/images/works/draga-idun-r-.webp",
+    src: "/images/works/draga-idun-r.webp",
     title: "Draga Idun R",
     location: "Mar del Plata, Buenos Aires",
   },
