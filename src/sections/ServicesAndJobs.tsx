@@ -75,7 +75,7 @@ const DATA = {
         description: "Apoyo al movimiento y aseguramiento de embarcaciones.",
       },
       {
-        title: "Mediciones de ultra sonido",
+        title: "Mediciones con equipo de ultra sonido",
         description:
           "Control del espesor de cascos y cañerías para detectar desgaste o corrosión.",
       },
