@@ -1,4 +1,3 @@
-// src/components/ui/Typography.tsx
 import React from "react";
 import { classNames } from "../functions/styling";
 
@@ -33,9 +32,6 @@ const VARIANTS: Record<TypographyVariant, string> = {
   xxs: "text-[0.625rem] leading-[1.2]",
 };
 
-// ─────────────────────────────────────────────────────────
-// Componente polimórfico
-// ─────────────────────────────────────────────────────────
 type TypographyOwnProps = {
   variant?: TypographyVariant;
   weight?: TypographyWeight;

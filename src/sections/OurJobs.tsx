@@ -184,7 +184,7 @@ export default function OurJobsSection() {
             ))}
           </div>
 
-          {totalDesktopSlides > 1 ? (
+          {totalDesktopSlides > 1 && (
             <div className="flex justify-center gap-2 mt-6">
               {Array.from({ length: totalDesktopSlides }).map((_, idx) => (
                 <button
@@ -197,7 +197,7 @@ export default function OurJobsSection() {
                 />
               ))}
             </div>
-          ) : null}
+          )}
         </div>
       </div>
     </section>

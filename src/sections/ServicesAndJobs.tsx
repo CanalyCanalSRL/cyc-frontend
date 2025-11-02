@@ -139,7 +139,6 @@ export default function ServicesAndJobs() {
                     </p>
                     <p className="text-xs text-white/50">{c.short}</p>
                   </div>
-                  {/* puntito que marca la activa */}
                   <span
                     className={`w-2 h-2 rounded-full ${
                       isActive ? "bg-brand" : "bg-transparent"
