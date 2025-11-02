@@ -1,12 +1,21 @@
-import { useMediaQuery } from 'react-responsive'
-import { screens } from 'tailwindcss/defaultTheme'
+import { useEffect, useState } from "react";
 
-const useDesktopMediaQuery = () => {
-  return useMediaQuery({ query: `(min-width: ${(screens as any).lg}` })
-}
+const DESKTOP_BREAKPOINT = 1024;
 
-export const useTouchDeviceMediaQuery = () => {
-  return useMediaQuery({ query: `(hover: none) and (pointer: coarse)` })
-}
+export const useDesktopMediaQuery = () => {
+  const [isDesktop, setIsDesktop] = useState(false);
 
-export default useDesktopMediaQuery
+  useEffect(() => {
+    const mql = window.matchMedia(`(min-width: ${DESKTOP_BREAKPOINT}px)`);
+    const onChange = (e: MediaQueryListEvent) => {
+      setIsDesktop(e.matches);
+    };
+    setIsDesktop(mql.matches);
+    mql.addEventListener("change", onChange);
+    return () => {
+      mql.removeEventListener("change", onChange);
+    };
+  }, []);
+
+  return isDesktop;
+};
