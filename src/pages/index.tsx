@@ -12,6 +12,7 @@ export default function Home() {
       <Head>
         <title>{title}</title>
         <meta name="description" content={""} />
+        <link rel="icon" href="/ancla.ico" />
       </Head>
       <Hero />
       <AboutUs />
