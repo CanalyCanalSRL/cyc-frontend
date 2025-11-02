@@ -47,20 +47,6 @@ h3 {
   scrollbar-width: none;
 }
 
-
-/* Agua / fondo */
-.water-scene {
-  @apply relative overflow-hidden bg-[var(--color-bg)] text-white;
-}
-
-.water-wave-1 {
-  @apply absolute left-0 right-0 h-24 opacity-50;
-}
-
-.water-bubbles {
-  @apply absolute inset-0 pointer-events-none;
-}
-
 /* Links */
 a {
   @apply transition-colors duration-200;

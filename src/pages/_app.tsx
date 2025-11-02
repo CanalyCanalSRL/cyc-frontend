@@ -22,7 +22,7 @@ function MyApp({
   return (
     <Fragment>
       <Provider>
-        <div className="min-h-screen bg-[var(--color-bg)] text-white">
+        <div className="min-h-screen bg-bg text-white">
           <main className="min-h-screen">
             <Guard>
               <Component {...pageProps} />
