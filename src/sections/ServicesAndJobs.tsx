@@ -75,9 +75,9 @@ const DATA = {
         description: "Apoyo al movimiento y aseguramiento de embarcaciones.",
       },
       {
-        title: "Trabajos de obra en general",
+        title: "Mediciones de ultra sonido",
         description:
-          "Soporte a obras portuarias y mantenimiento en muelles y dársenas.",
+          "Control del espesor de cascos y cañerías para detectar desgaste o corrosión.",
       },
     ],
   },

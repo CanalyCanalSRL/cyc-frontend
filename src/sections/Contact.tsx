@@ -4,6 +4,7 @@ import {
   FiPhone,
   FiMessageCircle,
   FiInstagram,
+  FiMail,
 } from "react-icons/fi";
 
 const MAP_EMBED =
@@ -18,13 +19,18 @@ const infoBlocks = [
   {
     icon: <FiClock className="text-brand" size={26} />,
     label: "Horario de atención",
-    value: "8:00 – 18:00",
+    value: "9:00 – 17:00",
+  },
+  {
+    icon: <FiMail className="text-brand" size={26} />,
+    label: "Mail de contacto",
+    value: "canalgisela@hotmail.com",
   },
   {
     icon: <FiPhone className="text-brand" size={26} />,
-    label: "Llamar",
-    value: "+54 223 506 6941",
-    href: "tel:+542235066941",
+    label: "Llamar - Jorge Canal",
+    value: "+54 223 535 6866",
+    href: "tel:+542235356866",
   },
   {
     icon: <FiMessageCircle className="text-brand" size={26} />,
