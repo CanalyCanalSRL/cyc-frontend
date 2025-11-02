@@ -29,7 +29,7 @@ const Hero = () => {
             variant="h2"
             className="text-white font-semibold drop-shadow-md text-5xl"
           >
-            Canal y Canal SRL
+            CANAL Y CANAL SRL
           </Typography>
 
           <p className="text-white/90 leading-relaxed mt-3 max-w-2xl">
