@@ -178,7 +178,7 @@ export default function ServicesAndJobs() {
                     setCategory(key);
                     setSelectedIndex(0);
                   }}
-                  className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-colors ${
+                  className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-colors hover:cursor-pointer ${
                     isActive
                       ? "bg-brand text-white"
                       : "bg-white/5 text-white/70 hover:bg-white/10"
