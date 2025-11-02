@@ -5,7 +5,7 @@ import { FiMapPin } from "react-icons/fi";
 
 const JOBS = [
   {
-    src: "/images/works/ushuaia-orion.webp",
+    src: "/images/works/Ushuaia-orion.webp",
     title:
       "Relevamiento subacuo y medición de espesores en muelle de la Planta Orión",
     location: "Ushuaia, Tierra del Fuego",
