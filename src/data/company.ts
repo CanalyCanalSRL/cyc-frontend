@@ -11,10 +11,3 @@ export const COMPANY = {
   hours: "9:00 – 17:00",
   map: "https://www.google.com/maps/search/?api=1&query=Av.%20de%20los%20Pescadores%20772%2C%20Mar%20del%20Plata",
 };
-
-export const NAV_ITEMS = [
-  { label: "Servicios", href: "#services-and-jobs" },
-  { label: "Trabajos", href: "#our-jobs" },
-  { label: "Nosotros", href: "#us" },
-  { label: "Contacto", href: "#contact" },
-];

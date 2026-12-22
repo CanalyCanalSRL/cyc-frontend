@@ -7,12 +7,16 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ScrollReveal from "@/components/ScrollReveal";
 import { COMPANY } from "@/data/company";
+import { COPY, type LocaleProps } from "@/data/content";
+import { getJobs } from "@/data/jobs";
 
-export default function Home() {
+export default function HomePage({ locale }: LocaleProps) {
+  const copy = COPY[locale];
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: COMPANY.name,
+    description: copy.meta.description,
     url: COMPANY.url,
     image: COMPANY.url + "/images/us/camioneta.jpeg",
     telephone: COMPANY.phone,
@@ -31,16 +35,16 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-      <a className="skip-link" href="#contenido">Ir al contenido</a>
-      <SiteHeader />
+      <a className="skip-link" href="#contenido">{copy.navigation.skipLink}</a>
+      <SiteHeader locale={locale} />
       <main id="contenido">
-        <Hero />
-        <ServicesAndJobs />
-        <OurJobs />
-        <AboutUs />
-        <Contact />
+        <Hero locale={locale} />
+        <ServicesAndJobs locale={locale} />
+        <OurJobs copy={copy.work} allJobs={getJobs(locale)} />
+        <AboutUs locale={locale} />
+        <Contact locale={locale} />
       </main>
-      <SiteFooter />
+      <SiteFooter locale={locale} />
       <ScrollReveal />
     </>
   );

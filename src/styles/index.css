@@ -70,6 +70,11 @@ h2 { font-size: clamp(2.4rem, 4.4vw, 4.1rem); }
 .site-header nav, .site-footer nav { display: flex; align-items: center; gap: clamp(20px, 3vw, 38px); }
 .site-header nav a, .site-footer nav a { color: var(--muted-light); font-size: .9rem; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
 .site-header nav a:hover, .site-footer nav a:hover { color: var(--white); }
+.header-actions { display: flex; align-items: center; gap: 15px; flex-shrink: 0; }
+.language-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid #6b858c; border-radius: 5px; }
+.language-switch a { display: grid; place-items: center; min-width: 35px; min-height: 36px; border-radius: 3px; color: var(--muted-light); font-size: .78rem; font-weight: 700; }
+.language-switch a:hover { color: var(--white); background: #ffffff17; }
+.language-switch a[aria-current="page"] { color: var(--navy-deep); background: var(--accent); }
 .header-contact { border-color: #6b858c; color: var(--white); min-height: 44px; padding: 10px 16px; }
 .header-contact:hover { background: #ffffff13; border-color: var(--white); }
 
@@ -222,13 +227,16 @@ a.contact-row:hover strong { color: var(--accent); }
   .service-card { padding-inline: 20px; }
 }
 
-@media (max-width: 850px) {
+@media (max-width: 960px) {
   html { scroll-padding-top: 115px; }
   .header-layout { min-height: 0; flex-wrap: wrap; gap: 4px 12px; padding-top: 13px; }
   .header-layout > .brand { margin-right: auto; }
-  .header-contact { order: 1; }
+  .header-actions { order: 1; }
   .site-header nav { order: 2; width: 100%; justify-content: space-between; gap: 10px; }
   .site-header nav a { min-height: 44px; }
+}
+
+@media (max-width: 850px) {
   .container { width: calc(100% - 40px); }
   .section { padding-block: 72px; }
   .hero-layout { min-height: clamp(500px, 65svh, 620px); padding-block: 58px; }
@@ -251,6 +259,10 @@ a.contact-row:hover strong { color: var(--accent); }
   .map-preview { min-height: 320px; }
 }
 
+@media (max-width: 560px) {
+  .header-contact { display: none; }
+}
+
 @media (max-width: 520px) {
   .container { width: calc(100% - 36px); }
   .header-layout { gap: 3px 8px; padding-top: 10px; }
@@ -259,8 +271,7 @@ a.contact-row:hover strong { color: var(--accent); }
   .brand-icon svg { width: 22px; height: 22px; }
   .brand-text strong { font-size: 1.08rem; }
   .brand-text small { font-size: .61rem; }
-  .header-contact { font-size: .8rem; gap: 5px; padding: 8px 10px; }
-  .header-contact svg { width: 15px; height: 15px; }
+  .language-switch a { min-width: 34px; min-height: 36px; }
   .site-header nav a { font-size: .81rem; }
   .section { padding-block: 58px; }
   .eyebrow { font-size: .7rem; margin-bottom: 15px; }

@@ -20,4 +20,4 @@ yarn build
 yarn start
 ```
 
-La página principal se encuentra en `src/app/page.tsx`. Las secciones están en `src/sections`, los datos de contacto y trabajos en `src/data` y las imágenes en `public/images`.
+Las rutas `/` (español) y `/en` (inglés) comparten `src/components/HomePage.tsx`. Las traducciones, los servicios, trabajos y datos de contacto están en `src/data`. Las secciones están en `src/sections` y las imágenes en `public/images`.
