@@ -114,7 +114,8 @@ h2 { font-size: clamp(2.4rem, 4.4vw, 4.1rem); }
 .hero-secondary { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: .94rem; min-height: 45px; }
 .hero-secondary:hover { color: var(--accent); }
 .hero-location { display: flex; gap: 8px; align-items: center; color: #d6e4e8; font-size: .85rem; margin-top: 44px; }
-.hero-location svg { color: var(--accent); }
+.hero-location svg { color: var(--accent); flex-shrink: 0; }
+.hero-location:hover span { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
 .hero-facts { background: #103645; border-top: 1px solid #ffffff12; }
 .facts-layout { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: 27px; }
 .facts-layout > div { padding: 5px 28px; display: flex; flex-direction: column; gap: 6px; border-left: 1px solid #ffffff24; }

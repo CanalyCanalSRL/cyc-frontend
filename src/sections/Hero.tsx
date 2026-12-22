@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { FiArrowDownRight, FiArrowRight, FiMapPin } from "react-icons/fi";
+import { FiArrowDownRight, FiArrowRight, FiArrowUpRight, FiMapPin } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { COMPANY } from "@/data/company";
 
@@ -24,7 +24,9 @@ export default function Hero() {
               </a>
               <a className="hero-secondary" href="#services-and-jobs">Explorar servicios <FiArrowDownRight aria-hidden="true" /></a>
             </div>
-            <div className="hero-location"><FiMapPin aria-hidden="true" /> Puerto de Mar del Plata, Argentina</div>
+            <a className="hero-location" href={COMPANY.map} target="_blank" rel="noreferrer">
+              <FiMapPin aria-hidden="true" /> <span>{COMPANY.address}</span><FiArrowUpRight aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>
