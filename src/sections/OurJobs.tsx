@@ -24,14 +24,14 @@ export default function OurJobs() {
   return (
     <section id="our-jobs" className="section work-section">
       <div className="container">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal>
           <div>
             <p className="eyebrow">Nuestros trabajos</p>
             <h2>Trabajo real.<br className="desktop-break" /> Experiencia en el agua.</h2>
           </div>
           <p>Operaciones realizadas en puertos, embarcaciones, obras marítimas y centrales hidroeléctricas de Argentina.</p>
         </div>
-        <div className="gallery-toolbar">
+        <div className="gallery-toolbar" data-reveal>
           <div className="gallery-filters" role="group" aria-label="Filtrar trabajos por provincia">
             {LOCATIONS.map((item) => (
               <button type="button" key={item} aria-pressed={location === item} onClick={() => { setLocation(item); setExpanded(false); }}>
@@ -41,7 +41,7 @@ export default function OurJobs() {
           </div>
           <p aria-live="polite">Mostrando {visibleCount} de {jobs.length} trabajos</p>
         </div>
-        <div className="jobs-grid">
+        <div className="jobs-grid" key={location} data-reveal>
           {jobs.map((job, index) => (
             <article className="job-card" key={job.src} hidden={index >= visibleCount}>
               <button type="button" className="job-photo" onClick={() => openPhoto(job)} aria-label={`Ampliar foto: ${job.title}`}>

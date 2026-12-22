@@ -283,7 +283,101 @@ a.contact-row:hover strong { color: var(--accent); }
   .site-footer nav a { font-size: .8rem; }
 }
 
+/* Respect the device's reduced-motion preference. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes entrance {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes photo-entrance {
+    from { opacity: 0; transform: scale(.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes photo-reveal {
+    from { transform: scale(1.055); }
+    to { transform: scale(1); }
+  }
+
+  .hero-content > * { animation: entrance .75s cubic-bezier(.2,.75,.2,1) both; }
+  .hero-content h1 { animation-delay: 100ms; }
+  .hero-description { animation-delay: 200ms; }
+  .hero-actions { animation-delay: 300ms; }
+  .hero-location { animation-delay: 390ms; }
+  .hero-media { animation: photo-entrance 1s cubic-bezier(.2,.75,.2,1) 100ms both; }
+  .hero-image { animation: photo-reveal 1.8s cubic-bezier(.2,.75,.2,1) both; }
+  .hero-media figcaption { animation: entrance .65s ease-out 500ms both; }
+  .hero-facts .facts-layout > div { animation: entrance .65s ease-out 260ms both; }
+  .hero-facts .facts-layout > div:nth-child(2) { animation-delay: 340ms; }
+  .hero-facts .facts-layout > div:nth-child(3) { animation-delay: 420ms; }
+
+  [data-motion] {
+    transition: opacity .65s cubic-bezier(.2,.75,.2,1),
+      translate .65s cubic-bezier(.2,.75,.2,1),
+      transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+
+  [data-motion="pending"] { opacity: 0; translate: 0 22px; }
+  [data-motion="visible"], [data-motion="pending"]:focus-within {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .job-card { animation: entrance .42s ease-out both; }
+  .job-card:nth-child(3n + 2) { animation-delay: 65ms; }
+  .job-card:nth-child(3n + 3) { animation-delay: 130ms; }
+
+  .photo-dialog[open] { animation: photo-entrance .25s ease-out both; }
+  .photo-dialog[open]::backdrop { animation: backdrop-in .25s ease-out both; }
+  @keyframes backdrop-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .service-card {
+    transition: opacity .65s cubic-bezier(.2,.75,.2,1),
+      translate .65s cubic-bezier(.2,.75,.2,1),
+      transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    border-color: #a9c2c1;
+    box-shadow: 0 12px 25px #092b3a0c;
+  }
+
+  .service-icon { transition: background-color .25s, color .25s; }
+  .service-card:hover .service-icon { background-color: var(--teal); color: var(--white); }
+  .button svg:last-child, .photo-expand svg, .hero-secondary svg {
+    transition: transform .22s ease-out;
+  }
+  .button-primary:hover svg:last-child, .header-contact:hover svg:last-child,
+  .hero-secondary:hover svg, .job-photo:hover .photo-expand svg {
+    transform: translate(3px, -2px);
+  }
+  .site-header nav a { position: relative; }
+  .site-header nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 5px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease;
+  }
+  .site-header nav a:hover::after, .site-header nav a:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  [data-motion] { opacity: 1; translate: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }

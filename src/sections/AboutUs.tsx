@@ -5,7 +5,7 @@ export default function AboutUs() {
   return (
     <section id="us" className="section about-section">
       <div className="container about-layout">
-        <div className="about-media">
+        <div className="about-media" data-reveal>
           <figure className="portrait">
             <Image src="/images/us/george.webp" alt="Héctor Jorge Canal con su equipo de buceo" fill sizes="(max-width: 850px) 100vw, 40vw" />
             <figcaption>Héctor Jorge Canal · Perito Naval 45-B</figcaption>
@@ -14,7 +14,7 @@ export default function AboutUs() {
             <Image src="/images/us/COMIENZOS-DE-JORGE-.webp" alt="Fotografía histórica de los comienzos de Jorge Canal" fill sizes="180px" />
           </figure>
         </div>
-        <div className="about-copy">
+        <div className="about-copy" data-reveal>
           <p className="eyebrow">Nuestra historia</p>
           <h2>Una vida dedicada<br className="desktop-break" /> al mar.</h2>
           <p>Salvamento y Buceo Canal y Canal SRL inició sus actividades el 2 de mayo de 2003, con una larga trayectoria en el puerto de Mar del Plata.</p>

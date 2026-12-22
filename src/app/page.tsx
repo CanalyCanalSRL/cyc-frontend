@@ -5,6 +5,7 @@ import AboutUs from "@/sections/AboutUs";
 import Contact from "@/sections/Contact";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import ScrollReveal from "@/components/ScrollReveal";
 import { COMPANY } from "@/data/company";
 
 export default function Home() {
@@ -40,6 +41,7 @@ export default function Home() {
         <Contact />
       </main>
       <SiteFooter />
+      <ScrollReveal />
     </>
   );
 }

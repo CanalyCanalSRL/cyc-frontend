@@ -7,7 +7,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section contact-section">
       <div className="container">
-        <div className="section-heading contact-heading">
+        <div className="section-heading contact-heading" data-reveal>
           <div>
             <p className="eyebrow">Contacto</p>
             <h2>Hablemos de tu<br className="desktop-break" /> próxima operación.</h2>
@@ -15,7 +15,7 @@ export default function Contact() {
           <p>Estamos en la zona portuaria de Mar del Plata. Contactanos para coordinar una consulta o solicitar asistencia.</p>
         </div>
         <div className="contact-grid">
-          <div className="contact-info">
+          <div className="contact-info" data-reveal>
             <a className="button button-primary contact-whatsapp" href={COMPANY.whatsapp} target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden="true" /> Escribinos por WhatsApp <FiArrowUpRight aria-hidden="true" /></a>
             <a className="contact-row" href={COMPANY.phoneHref}>
               <FiPhone aria-hidden="true" /><div><span>Jorge Canal</span><strong>{COMPANY.phone}</strong></div><FiArrowUpRight className="row-arrow" aria-hidden="true" />

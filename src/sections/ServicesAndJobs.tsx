@@ -83,7 +83,7 @@ export default function ServicesAndJobs() {
   return (
     <section id="services-and-jobs" className="section services-section">
       <div className="container">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal>
           <div>
             <p className="eyebrow">Servicios</p>
             <h2>Experiencia para cada<br className="desktop-break" /> operación.</h2>
@@ -92,7 +92,7 @@ export default function ServicesAndJobs() {
         </div>
         <div className="services-grid">
           {Object.values(SERVICES).map((service) => (
-            <article className="service-card" key={service.label}>
+            <article className="service-card" data-reveal key={service.label}>
               <div className="service-icon" aria-hidden="true">{service.icon}</div>
               <h3>{service.label}</h3>
               <ul>
