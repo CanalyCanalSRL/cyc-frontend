@@ -11,7 +11,7 @@ export default function LocationMap() {
   const [showMap, setShowMap] = useState(false);
 
   return (
-    <div className="map-card" data-reveal>
+    <div className="map-card" data-reveal="right">
       <div className="map-preview" id="contact-map">
         {showMap ? (
           <iframe src={MAP_EMBED} title="Ubicación de Canal y Canal SRL en Mar del Plata" referrerPolicy="no-referrer-when-downgrade" />

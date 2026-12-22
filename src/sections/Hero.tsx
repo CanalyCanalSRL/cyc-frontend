@@ -6,23 +6,27 @@ import { COMPANY } from "@/data/company";
 export default function Hero() {
   return (
     <section className="hero" id="inicio" aria-labelledby="hero-title">
-      <div className="container hero-layout">
-        <div className="hero-content">
-          <p className="eyebrow hero-eyebrow"><span /> Salvamento y buceo profesional</p>
-          <h1 id="hero-title">Experiencia <br className="desktop-break" />bajo el agua<span className="accent">.</span></h1>
-          <p className="hero-description">Especialistas en operaciones subacuáticas, salvamento y mantenimiento portuario. Desde Mar del Plata, al servicio de la actividad marítima.</p>
-          <div className="hero-actions">
-            <a className="button button-primary" href={COMPANY.whatsapp} target="_blank" rel="noreferrer">
-              <FaWhatsapp aria-hidden="true" /> Solicitar asistencia <FiArrowRight aria-hidden="true" />
-            </a>
-            <a className="hero-secondary" href="#services-and-jobs">Explorar servicios <FiArrowDownRight aria-hidden="true" /></a>
-          </div>
-          <div className="hero-location"><FiMapPin aria-hidden="true" /> Puerto de Mar del Plata, Argentina</div>
+      <div className="hero-stage">
+        <div className="hero-ocean" aria-hidden="true">
+          <Image src="/images/background/ocean.webp" alt="" fill sizes="100vw" preload className="hero-image" />
         </div>
-        <figure className="hero-media">
-          <Image src="/images/works/mantenimiento-ypf-ushuaia.webp" alt="Equipo de Canal y Canal preparando una operación de buceo en Ushuaia" fill sizes="(max-width: 850px) 100vw, 52vw" preload className="hero-image" />
-          <figcaption><span>Operación de mantenimiento para YPF</span><small>Ushuaia, Tierra del Fuego</small></figcaption>
-        </figure>
+        <div className="container hero-layout">
+          <div className="hero-content">
+            <p className="eyebrow hero-eyebrow"><span /> Salvamento y buceo profesional</p>
+            <h1 id="hero-title">
+              <span className="hero-title-line"><span>Experiencia</span></span>{" "}
+              <span className="hero-title-line"><span>bajo el agua<span className="accent">.</span></span></span>
+            </h1>
+            <p className="hero-description">Especialistas en operaciones subacuáticas, salvamento y mantenimiento portuario. Desde Mar del Plata, al servicio de la actividad marítima.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href={COMPANY.whatsapp} target="_blank" rel="noreferrer">
+                <FaWhatsapp aria-hidden="true" /> Solicitar asistencia <FiArrowRight aria-hidden="true" />
+              </a>
+              <a className="hero-secondary" href="#services-and-jobs">Explorar servicios <FiArrowDownRight aria-hidden="true" /></a>
+            </div>
+            <div className="hero-location"><FiMapPin aria-hidden="true" /> Puerto de Mar del Plata, Argentina</div>
+          </div>
+        </div>
       </div>
       <div className="hero-facts">
         <div className="container facts-layout">

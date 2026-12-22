@@ -14,7 +14,7 @@ export default function Home() {
     "@type": "LocalBusiness",
     name: COMPANY.name,
     url: COMPANY.url,
-    image: COMPANY.url + "/images/works/mantenimiento-ypf-ushuaia.webp",
+    image: COMPANY.url + "/images/us/camioneta.jpeg",
     telephone: COMPANY.phone,
     email: COMPANY.email,
     foundingDate: "2003-05-02",

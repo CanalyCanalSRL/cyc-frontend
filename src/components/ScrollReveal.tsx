@@ -20,7 +20,7 @@ export default function ScrollReveal() {
 
     for (const element of elements) {
       // Content already on screen must stay visible, including when restoring scroll position.
-      if (element.getBoundingClientRect().top < window.innerHeight) continue;
+      if (!element.hidden && element.getBoundingClientRect().top < window.innerHeight) continue;
 
       element.dataset.motion = "pending";
       observer.observe(element);

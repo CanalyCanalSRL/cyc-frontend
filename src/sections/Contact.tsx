@@ -15,7 +15,7 @@ export default function Contact() {
           <p>Estamos en la zona portuaria de Mar del Plata. Contactanos para coordinar una consulta o solicitar asistencia.</p>
         </div>
         <div className="contact-grid">
-          <div className="contact-info" data-reveal>
+          <div className="contact-info" data-reveal="left">
             <a className="button button-primary contact-whatsapp" href={COMPANY.whatsapp} target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden="true" /> Escribinos por WhatsApp <FiArrowUpRight aria-hidden="true" /></a>
             <a className="contact-row" href={COMPANY.phoneHref}>
               <FiPhone aria-hidden="true" /><div><span>Jorge Canal</span><strong>{COMPANY.phone}</strong></div><FiArrowUpRight className="row-arrow" aria-hidden="true" />

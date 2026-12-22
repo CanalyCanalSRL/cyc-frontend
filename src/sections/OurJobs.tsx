@@ -14,7 +14,8 @@ export default function OurJobs() {
   const [selected, setSelected] = useState<(typeof JOBS)[number] | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const jobs = JOBS.filter((job) => location === "Todos" || job.location.endsWith(location));
-  const visibleCount = expanded ? jobs.length : Math.min(INITIAL_COUNT, jobs.length);
+  const visibleJobs = jobs.slice(0, expanded ? jobs.length : INITIAL_COUNT);
+  const visibleCount = visibleJobs.length;
 
   function openPhoto(job: (typeof JOBS)[number]) {
     setSelected(job);
@@ -31,7 +32,7 @@ export default function OurJobs() {
           </div>
           <p>Operaciones realizadas en puertos, embarcaciones, obras marítimas y centrales hidroeléctricas de Argentina.</p>
         </div>
-        <div className="gallery-toolbar" data-reveal>
+        <div className="gallery-toolbar" data-reveal="fade">
           <div className="gallery-filters" role="group" aria-label="Filtrar trabajos por provincia">
             {LOCATIONS.map((item) => (
               <button type="button" key={item} aria-pressed={location === item} onClick={() => { setLocation(item); setExpanded(false); }}>
@@ -41,9 +42,9 @@ export default function OurJobs() {
           </div>
           <p aria-live="polite">Mostrando {visibleCount} de {jobs.length} trabajos</p>
         </div>
-        <div className="jobs-grid" key={location} data-reveal>
-          {jobs.map((job, index) => (
-            <article className="job-card" key={job.src} hidden={index >= visibleCount}>
+        <div className="jobs-grid">
+          {JOBS.map((job) => (
+            <article className="job-card" key={job.src} hidden={!visibleJobs.includes(job)} data-reveal>
               <button type="button" className="job-photo" onClick={() => openPhoto(job)} aria-label={`Ampliar foto: ${job.title}`}>
                 <Image src={job.src} alt={job.title} fill sizes="(max-width: 600px) 92vw, (max-width: 950px) 45vw, 33vw" />
                 <span className="photo-expand"><FiArrowUpRight aria-hidden="true" /></span>

@@ -17,13 +17,13 @@ export const metadata: Metadata = {
     siteName: COMPANY.name,
     title: "Canal y Canal SRL | Salvamento y buceo profesional",
     description: DESCRIPTION,
-    images: [{ url: "/images/works/mantenimiento-ypf-ushuaia.webp", width: 1600, height: 1200, alt: "Operación de buceo de Canal y Canal en Ushuaia" }],
+    images: [{ url: "/images/background/ocean.webp", width: 2560, height: 1600, alt: "Superficie del mar vista desde el agua" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Canal y Canal SRL | Salvamento y buceo profesional",
     description: DESCRIPTION,
-    images: ["/images/works/mantenimiento-ypf-ushuaia.webp"],
+    images: ["/images/background/ocean.webp"],
   },
 };
 
