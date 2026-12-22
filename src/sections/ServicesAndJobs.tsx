@@ -1,10 +1,8 @@
-import { useState } from "react";
-import { FiAnchor, FiShield, FiTool } from "react-icons/fi";
+import { FiAnchor, FiShield, FiTool, FiArrowRight } from "react-icons/fi";
 
-const DATA = {
+const SERVICES = {
   operaciones: {
     label: "Operaciones y asistencia",
-    short: "Buceo, fondeo, apoyo",
     icon: <FiAnchor className="w-5 h-5" />,
     items: [
       {
@@ -31,7 +29,6 @@ const DATA = {
   },
   inspecciones: {
     label: "Inspecciones y documentación",
-    short: "Relevamientos y registro",
     icon: <FiShield className="w-5 h-5" />,
     items: [
       {
@@ -57,7 +54,6 @@ const DATA = {
   },
   soporte: {
     label: "Soporte y mantenimiento",
-    short: "Obras y reparaciones",
     icon: <FiTool className="w-5 h-5" />,
     items: [
       {
@@ -75,7 +71,7 @@ const DATA = {
         description: "Apoyo al movimiento y aseguramiento de embarcaciones.",
       },
       {
-        title: "Mediciones con equipo de ultra sonido",
+        title: "Mediciones con equipo de ultrasonido",
         description:
           "Control del espesor de cascos y cañerías para detectar desgaste o corrosión.",
       },
@@ -83,143 +79,34 @@ const DATA = {
   },
 };
 
-type CategoryKey = keyof typeof DATA;
-
 export default function ServicesAndJobs() {
-  const [category, setCategory] = useState<CategoryKey>("operaciones");
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
-  const current = DATA[category];
-
   return (
-    <section id="services-and-jobs" className=" bg-bg mt-16">
-      <div className="mx-auto max-w-6xl px-4 md:px-0">
-        <header className="mb-10 text-center flex flex-col gap-2">
-          <p className="text-sm uppercase tracking-[0.3em] text-brand">
-            Qué hacemos
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold">
-            Servicios y trabajos
-          </h2>
-          <p className="text-white/70 max-w-2xl mx-auto text-sm md:text-base">
-            Operaciones subacuáticas, asistencia en muelles y tareas de
-            mantenimiento portuario con personal propio y equipamiento
-            especializado.
-          </p>
-        </header>
-
-        {/* ─────────────── MOBILE ─────────────── */}
-        <div className="md:hidden flex flex-col gap-5">
-          <div className="flex flex-col gap-3">
-            {(Object.keys(DATA) as CategoryKey[]).map((key) => {
-              const c = DATA[key];
-              const isActive = key === category;
-              return (
-                <button
-                  key={key}
-                  onClick={() => setCategory(key)}
-                  className={`w-full flex items-center gap-3 rounded-2xl px-4 py-3 border transition ${
-                    isActive
-                      ? "bg-bg-soft/70 border-brand/70"
-                      : "bg-bg-soft/30 border-white/5"
-                  }`}
-                >
-                  <div
-                    className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                      isActive
-                        ? "bg-brand text-white"
-                        : "bg-white/5 text-white/70"
-                    }`}
-                  >
-                    {c.icon}
-                  </div>
-                  <div className="flex-1 text-left">
-                    <p className="text-sm font-semibold leading-tight">
-                      {c.label}
-                    </p>
-                    <p className="text-xs text-white/50">{c.short}</p>
-                  </div>
-                  <span
-                    className={`w-2 h-2 rounded-full ${
-                      isActive ? "bg-brand" : "bg-transparent"
-                    }`}
-                  />
-                </button>
-              );
-            })}
+    <section id="services-and-jobs" className="section services-section">
+      <div className="container">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Servicios</p>
+            <h2>Experiencia para cada<br className="desktop-break" /> operación.</h2>
           </div>
-
-          <ul className="flex flex-col gap-3">
-            {current.items.map((it) => (
-              <li
-                key={it.title}
-                className="rounded-2xl bg-bg-soft/70 border border-white/10 px-4 py-4"
-              >
-                <h3 className="text-base font-semibold leading-tight mb-2">
-                  {it.title}
-                </h3>
-                <p className="text-sm text-white/75 leading-relaxed">
-                  {it.description}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <p>Trabajos subacuáticos, asistencia a embarcaciones y mantenimiento de infraestructura portuaria con personal y equipamiento propios.</p>
         </div>
-
-        {/* ─────────────── DESKTOP ─────────────── */}
-        <div className="hidden md:block">
-          <div className="flex justify-center gap-3 mb-8">
-            {(Object.keys(DATA) as CategoryKey[]).map((key) => {
-              const isActive = key === category;
-              return (
-                <button
-                  key={key}
-                  onClick={() => {
-                    setCategory(key);
-                    setSelectedIndex(0);
-                  }}
-                  className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-colors hover:cursor-pointer ${
-                    isActive
-                      ? "bg-brand text-white"
-                      : "bg-white/5 text-white/70 hover:bg-white/10"
-                  }`}
-                >
-                  {DATA[key].icon}
-                  {DATA[key].label}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="grid gap-6 grid-cols-[1.1fr,0.9fr]">
-            <div className="flex flex-col gap-3">
-              {current.items.map((item, idx) => {
-                const isActive = idx === selectedIndex;
-                return (
-                  <button
-                    key={item.title}
-                    onClick={() => setSelectedIndex(idx)}
-                    className={`w-full text-left rounded-2xl px-5 py-4 bg-bg-soft/50 border border-transparent hover:border-brand/40 transition-all ${
-                      isActive ? "bg-bg-soft border-brand/60" : ""
-                    }`}
-                  >
-                    <div className="flex items-start gap-2">
-                      <span className="mt-2 h-2 w-2 rounded-full bg-brand shrink-0" />
-                      <div>
-                        <h3 className="text-lg font-semibold leading-tight">
-                          {item.title}
-                        </h3>
-                        <p className="text-sm text-white/50 mt-1 line-clamp-1">
-                          {item.description}
-                        </p>
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+        <div className="services-grid">
+          {Object.values(SERVICES).map((service) => (
+            <article className="service-card" key={service.label}>
+              <div className="service-icon" aria-hidden="true">{service.icon}</div>
+              <h3>{service.label}</h3>
+              <ul>
+                {service.items.map((item) => (
+                  <li key={item.title}>
+                    <h4>{item.title}</h4>
+                    <p>{item.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
+        <a className="text-link" href="#contact">Consultanos por tu próximo trabajo <FiArrowRight aria-hidden="true" /></a>
       </div>
     </section>
   );

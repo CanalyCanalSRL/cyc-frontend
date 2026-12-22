@@ -1,66 +1,36 @@
-import { Typography } from "../components/Typography";
-import { useDesktopMediaQuery } from "../hooks/useDesktopMediaQuery";
+import Image from "next/image";
+import { FiArrowDownRight, FiArrowRight, FiMapPin } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
+import { COMPANY } from "@/data/company";
 
-const Hero = () => {
-  const isDesktop = useDesktopMediaQuery();
-
+export default function Hero() {
   return (
-    <div
-      className="relative w-full min-h-[70vh] md:min-h-[85vh]"
-      style={{
-        backgroundImage: `url("/images/background/ocean.webp")`,
-        backgroundSize: "cover",
-        backgroundPosition: "center top",
-      }}
-    >
-      <div className="absolute inset-0 bg-bg/35 z-1" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 z-2 bg-linear-to-b from-transparent via-bg/40 to-bg" />
-
-      {isDesktop ? (
-        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-10 flex flex-col items-start gap-4 px-6 md:px-10 lg:px-16 max-w-5xl mx-auto">
-          <Typography
-            variant="h1"
-            className="text-white font-bold drop-shadow-md text-3xl"
-          >
-            Salvamento y Buceo
-          </Typography>
-
-          <Typography
-            variant="h2"
-            className="text-white font-semibold drop-shadow-md text-5xl"
-          >
-            CANAL Y CANAL SRL
-          </Typography>
-
-          <p className="text-white/90 leading-relaxed mt-3 max-w-2xl">
-            Especialistas en trabajos subacuáticos, salvamento y operaciones en
-            puerto.
-          </p>
+    <section className="hero" id="inicio" aria-labelledby="hero-title">
+      <div className="container hero-layout">
+        <div className="hero-content">
+          <p className="eyebrow hero-eyebrow"><span /> Salvamento y buceo profesional</p>
+          <h1 id="hero-title">Experiencia <br className="desktop-break" />bajo el agua<span className="accent">.</span></h1>
+          <p className="hero-description">Especialistas en operaciones subacuáticas, salvamento y mantenimiento portuario. Desde Mar del Plata, al servicio de la actividad marítima.</p>
+          <div className="hero-actions">
+            <a className="button button-primary" href={COMPANY.whatsapp} target="_blank" rel="noreferrer">
+              <FaWhatsapp aria-hidden="true" /> Solicitar asistencia <FiArrowRight aria-hidden="true" />
+            </a>
+            <a className="hero-secondary" href="#services-and-jobs">Explorar servicios <FiArrowDownRight aria-hidden="true" /></a>
+          </div>
+          <div className="hero-location"><FiMapPin aria-hidden="true" /> Puerto de Mar del Plata, Argentina</div>
         </div>
-      ) : (
-        <div className="relative z-10 flex flex-col items-center justify-center gap-3 px-4 pt-16 text-center min-h-[70vh]">
-          <Typography
-            variant="h2"
-            className="text-white font-bold drop-shadow-md text-xl"
-          >
-            Salvamento y Buceo
-          </Typography>
-
-          <Typography
-            variant="h1"
-            className="text-white font-semibold drop-shadow-md text-3xl"
-          >
-            Canal y Canal SRL
-          </Typography>
-
-          <p className="text-white/90 leading-relaxed mt-3 max-w-sm">
-            Especialistas en trabajos subacuáticos, salvamento y operaciones en
-            puerto.
-          </p>
+        <figure className="hero-media">
+          <Image src="/images/works/mantenimiento-ypf-ushuaia.webp" alt="Equipo de Canal y Canal preparando una operación de buceo en Ushuaia" fill sizes="(max-width: 850px) 100vw, 52vw" preload className="hero-image" />
+          <figcaption><span>Operación de mantenimiento para YPF</span><small>Ushuaia, Tierra del Fuego</small></figcaption>
+        </figure>
+      </div>
+      <div className="hero-facts">
+        <div className="container facts-layout">
+          <div><strong>Desde 2003</strong><span>Trayectoria empresarial</span></div>
+          <div><strong>Personal propio</strong><span>Operaciones especializadas</span></div>
+          <div><strong>Equipo especializado</strong><span>Asistencia en agua y puerto</span></div>
         </div>
-      )}
-    </div>
+      </div>
+    </section>
   );
-};
-
-export default Hero;
+}
