@@ -99,13 +99,13 @@ h2 { font-size: clamp(2.4rem, 4.4vw, 4.1rem); }
 .hero-layout {
   display: flex;
   align-items: center;
-  min-height: clamp(565px, 75svh, 780px);
-  padding-block: 72px 80px;
+  min-height: clamp(530px, 68svh, 690px);
+  padding-block: 64px 72px;
 }
 .hero-content { display: flex; flex-direction: column; align-items: flex-start; width: 100%; }
 .hero-eyebrow { color: #d6e4e8; display: flex; align-items: center; gap: 10px; margin-bottom: 26px; }
 .hero-eyebrow span { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
-.hero h1 { font-size: clamp(4.1rem, 8.5vw, 8.2rem); line-height: .98; text-wrap: initial; max-width: 930px; }
+.hero h1 { font-size: clamp(2.6rem, calc(1.6rem + 3.8vw), 5.5rem); line-height: 1.03; text-wrap: initial; max-width: 930px; }
 .hero-title-line { display: block; overflow: hidden; padding-bottom: .11em; margin-bottom: -.11em; }
 .hero-title-line > span { display: block; }
 .accent { color: var(--accent); }
@@ -231,8 +231,7 @@ a.contact-row:hover strong { color: var(--accent); }
   .site-header nav a { min-height: 44px; }
   .container { width: calc(100% - 40px); }
   .section { padding-block: 72px; }
-  .hero-layout { min-height: clamp(520px, 69svh, 660px); padding-block: 58px; }
-  .hero h1 { font-size: clamp(3.4rem, 10vw, 6rem); }
+  .hero-layout { min-height: clamp(500px, 65svh, 620px); padding-block: 58px; }
   .hero-stage::before { background: linear-gradient(90deg, #061b27ee, #082b3bb0 70%, #082b3b80), linear-gradient(0deg, #071f2bd9, transparent 55%); }
   .desktop-break { display: none; }
   .hero-location { margin-top: 24px; }
@@ -266,8 +265,7 @@ a.contact-row:hover strong { color: var(--accent); }
   .section { padding-block: 58px; }
   .eyebrow { font-size: .7rem; margin-bottom: 15px; }
   h2 { font-size: clamp(2.35rem, 10vw, 3rem); }
-  .hero-layout { min-height: max(500px, 71svh); padding-block: 44px 46px; }
-  .hero h1 { font-size: clamp(2.85rem, 11.55vw, 3.75rem); }
+  .hero-layout { min-height: max(470px, 66svh); padding-block: 44px 46px; }
   .hero-eyebrow { margin-bottom: 21px; }
   .hero-image { object-position: 62% 28%; }
   .hero-stage::before { background: linear-gradient(90deg, #061b27e8, #0a344b78), linear-gradient(0deg, #071f2be8, transparent 72%); }
